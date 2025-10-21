@@ -1,0 +1,195 @@
+:root {
+  --primary: #027cbb;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --sidebar-width: 230px;
+}
+
+/* ===== Layout ===== */
+.profile-page .profile-container {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.profile-page .profile-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: 32px 28px;
+  background: var(--bg); /* ✅ เอาพื้นหลังขาวออก ให้เทาอ่อน */
+}
+
+.profile-page .profile-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ===== Header ===== */
+.profile-page .profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  padding: 28px 36px;
+  margin-bottom: 28px;
+}
+
+.profile-page .profile-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid #e4e9f2;
+  object-fit: cover;
+}
+
+.profile-page .profile-info {
+  flex: 1;
+}
+
+.profile-page .profile-toprow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.profile-page .profile-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.profile-page .profile-btn-edit {
+  margin-left: auto;
+  background: #f6f9ff;
+  color: var(--text);
+  border: 1px solid #d0e3fa;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.profile-page .profile-btn-edit:hover {
+  background: #e7f2ff;
+}
+
+.profile-page .profile-bio {
+  color: var(--muted);
+  margin: 4px 0 10px;
+  font-size: 15px;
+}
+
+.profile-page .profile-stats {
+  display: flex;
+  gap: 28px;
+  color: #334155;
+  font-weight: 500;
+}
+
+/* ===== Tabs ===== */
+.profile-page .profile-tabs {
+  display: flex;
+  justify-content: center; /* ✅ อยู่ตรงกลาง */
+  margin-bottom: 22px;
+}
+
+.profile-page .profile-tabs-track {
+  position: relative;
+  background: var(--card);
+  padding: 8px;
+  border-radius: 14px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  display: inline-flex;
+  gap: 8px;
+}
+
+.profile-page .profile-tab {
+  padding: 10px 22px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.profile-page .profile-tab:hover,
+.profile-page .profile-tab.active {
+  color: var(--primary);
+}
+
+.profile-page .profile-tab-underline {
+  position: absolute;
+  bottom: 4px;
+  left: 8px;
+  width: calc(50% - 8px);
+  height: 3px;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: transform 0.3s ease;
+}
+
+.profile-page .profile-tab-underline.saved {
+  transform: translateX(100%);
+}
+
+/* ===== Body / Card ===== */
+.profile-page .profile-body {
+  text-align: center;
+  background: transparent;
+  padding-top: 10px;
+}
+
+.profile-page .profile-msg {
+  text-align: center;
+  color: var(--text);
+  font-size: 15px;
+  padding: 50px 0;
+}
+
+.profile-page .profile-msg.error {
+  color: red;
+}
+
+.profile-page .profile-msg.muted {
+  color: var(--muted);
+}
+
+.profile-page .card-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center; /* ✅ การ์ดอยู่ตรงกลาง */
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .profile-page .profile-content {
+    margin-left: 0;
+    padding: 20px;
+  }
+
+  .profile-page .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-page .profile-stats {
+    justify-content: center;
+  }
+
+  .profile-page .profile-tabs {
+    justify-content: center;
+  }
+
+  .profile-page .card-list {
+    justify-content: center;
+  }
+}
