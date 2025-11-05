@@ -1,6 +1,6 @@
 :root {
   --primary: #027cbb;
-  --bg: #f5f7fb;
+  --bg: #ffffff;
   --card: #ffffff;
   --text: #0f172a;
   --muted: #6b7280;
@@ -32,11 +32,13 @@
   align-items: center;
   gap: 24px;
   background: var(--card);
-  border-radius: 20px;
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.08);
+  border-radius: 0;      /* หรือจะเอาออกเลยก็ได้ */
+  box-shadow: none;      /* ✅ เอาเงาออก ไม่ให้ดูเป็นกรอบ */
   padding: 28px 36px;
   margin-bottom: 28px;
+  border: none;          /* ✅ เผื่อมี border เพิ่มจาก library อื่น */
 }
+
 
 .profile-page .profile-avatar {
   width: 100px;
@@ -76,7 +78,7 @@
 }
 
 .profile-page .profile-btn-edit:hover {
-  background: #e7f2ff;
+  background: #e7f2ff; 
 }
 
 .profile-page .profile-bio {
@@ -101,43 +103,76 @@
 
 .profile-page .profile-tabs-track {
   position: relative;
-  background: var(--card);
+  background: transparent; /* ✅ ให้พื้นหลังกลืนกับพื้น */
   padding: 8px;
-  border-radius: 14px;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+  border-radius: 0;         /* ✅ ตัดมุมมนออก ถ้าอยากเรียบเนียน */
+  box-shadow: none;         /* ✅ เอาเงาออก — ขอบจะหายทันที */
   display: inline-flex;
   gap: 8px;
+  border: none;             /* ✅ กันพลาดเผื่อมี border จากที่อื่น */
+}
+/* ===== Tabs ===== */
+.profile-page .profile-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 22px;
 }
 
+/* ✅ ปรับโครงสร้าง track ให้ไม่มีพื้นหลัง ไม่มีเงา */
+.profile-page .profile-tabs-track {
+  position: relative;
+  display: inline-flex;
+  gap: 40px; /* ระยะห่างระหว่างแท็บ */
+  background: transparent;
+  padding: 8px 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ✅ สไตล์แท็บแต่ละปุ่ม */
 .profile-page .profile-tab {
-  padding: 10px 22px;
+  position: relative;
+  padding: 10px 0;
   border: none;
   background: transparent;
   color: var(--text);
   font-weight: 600;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: color 0.2s ease;
 }
 
+/* hover / active เปลี่ยนสีข้อความ */
 .profile-page .profile-tab:hover,
 .profile-page .profile-tab.active {
   color: var(--primary);
 }
 
-.profile-page .profile-tab-underline {
+/* ✅ เส้น underline ที่พอดีกับตัวอักษร */
+.profile-page .profile-tab::after {
+  content: "";
   position: absolute;
-  bottom: 4px;
-  left: 8px;
-  width: calc(50% - 8px);
+  left: 0;
+  right: 0;
+  bottom: -2px;  /* ปรับระยะห่างจากตัวอักษร */
   height: 3px;
   background: var(--primary);
   border-radius: 999px;
-  transition: transform 0.3s ease;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
 }
 
-.profile-page .profile-tab-underline.saved {
-  transform: translateX(100%);
+/* ✅ แสดงเส้นเฉพาะแท็บที่ active */
+.profile-page .profile-tab.active::after {
+  transform: scaleX(1);
 }
+
+/* เพิ่ม animation ตอน hover */
+.profile-page .profile-tab:hover::after {
+  transform: scaleX(0.6);
+  opacity: 0.6;
+}
+
 
 /* ===== Body / Card ===== */
 .profile-page .profile-body {

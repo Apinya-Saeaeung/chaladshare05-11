@@ -8,6 +8,8 @@ import PostDetail from './pages/PostDetail';
 import CreatePost from './pages/Createpost';
 import Friends from './pages/Friends';
 import Profile from './pages/Profile';
+import ForgotPassword from './pages/ForgotPassword';
+
 
 function App() {
   return (
@@ -20,6 +22,7 @@ function App() {
         <Route path="/newpost" element={<CreatePost />} />
         <Route path="/friends" element={<Friends />} />
         <Route path="/profile" element={<Profile />} />
+        <Route path="/forgot_password" element={<ForgotPassword />} />
   
       </Routes>
     </Router>
